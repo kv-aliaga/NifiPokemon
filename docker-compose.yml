@@ -1,0 +1,22 @@
+services:
+    nifi:
+        build: .
+        image: apache/nifi:latest
+        container_name: nifi
+        ports:
+            - "8443:8443"
+        environment:
+            - SINGLE_USER_CREDENTIALS_USERNAME=nifi
+            - SINGLE_USER_CREDENTIALS_PASSWORD=minhasenhasegura
+        volumes:
+        - ./drivers:/opt/nifi/nifi-current/drivers
+
+    postgres:
+        image: postgres:latest
+        container_name: postgres
+        ports:
+            - "5432:5432"
+        environment:
+            - POSTGRES_USER=postgres
+            - POSTGRES_PASSWORD=123
+            - POSTGRES_DB=pokemon
